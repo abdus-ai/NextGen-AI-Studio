@@ -45,3 +45,8 @@ body.ng-menu-open{overflow:hidden}
 .ng-ai-profile-popup a:last-child{border-top:1px solid rgba(75,125,180,.25);margin-top:5px;padding-top:5px}
 .ng-ai-profile-popup a span{width:24px;color:#56d5ff;font-size:20px;text-align:center}
 @media(prefers-reduced-motion:reduce){.ng-menu-drawer{transition:none}}
+
+/* NextGen AI Studio menu label — reuse the locked brand gradient. */
+.ng-ai-studio-label{display:flex;align-items:center;gap:7px;min-width:0;font-size:16px;font-weight:800;letter-spacing:-.3px}
+.ng-ai-studio-label b{font:inherit;background:linear-gradient(100deg,#19e7ff,#3985ff 52%,#c044f4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ng-ai-studio-label em{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.2px;padding:3px 8px;border-radius:7px;border:1px solid rgba(75,173,255,.48);background:linear-gradient(100deg,rgba(25,231,255,.14),rgba(57,133,255,.16),rgba(192,68,244,.14));color:#8fe7ff}
