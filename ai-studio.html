@@ -890,6 +890,29 @@ html,body{margin:0!important}
 #view-imagine #ng-image-file-preview img{width:100%;max-width:220px;height:auto;max-height:180px;object-fit:contain;border:1px solid rgba(48,155,225,.35);border-radius:12px}
 #view-imagine .tool-grid .tool{min-height:68px}
 </style>
+<style id="ng-final-exact-brand-header-v1">
+#studio-workspace .studio-reference-topline{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+#studio-workspace .studio-reference-badge{
+ display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important;
+ white-space:nowrap!important;letter-spacing:0!important;min-width:0!important;
+}
+#studio-workspace .studio-reference-badge .ng-final-brand{
+ display:inline-block!important;margin:0!important;padding:0!important;border:0!important;background:none!important;
+ font-size:clamp(18px,4vw,24px)!important;font-weight:800!important;letter-spacing:-.35px!important;
+ background-image:linear-gradient(100deg,#00eaff 0%,#278cff 48%,#a53cff 78%,#ed36c7 100%)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;
+}
+#studio-workspace .studio-reference-badge .ng-final-studio{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ margin:0!important;padding:3px 9px!important;border:1px solid rgba(255,255,255,.9)!important;border-radius:8px!important;
+ background:linear-gradient(180deg,#fff 0%,#edf3ff 100%)!important;color:#241080!important;-webkit-text-fill-color:#241080!important;
+ font-size:14px!important;line-height:1.15!important;font-weight:800!important;letter-spacing:0!important;white-space:nowrap!important;
+}
+</style>
+<script id="ng-final-exact-brand-header-script-v1">
+(()=>{const badge=document.querySelector('#studio-workspace .studio-reference-badge');if(badge){badge.replaceChildren();const brand=document.createElement('span');brand.className='ng-final-brand';brand.textContent='NextGen AI';const studio=document.createElement('span');studio.className='ng-final-studio';studio.textContent='Studio';badge.append(brand,studio);badge.setAttribute('aria-label','NextGen AI Studio');}})();
+</script>
+
 </head>
 <body>
 <div class="studio">
@@ -3135,11 +3158,6 @@ html body #studio-workspace .studio-reference-header .studio-reference-titleline
   text-shadow:none!important;
 }
 </style>
-<script id="nextgen-studio-badge-wordmark-correct-v2">
-(()=>{const badge=document.querySelector('#studio-workspace .studio-reference-badge');if(badge){badge.innerHTML='<span class="ng-nextgen-word">NextGen AI</span>&nbsp;<span class="ng-studio-word">Studio</span>';}})();
-</script>
-
-
 <style id="nextgen-wordmark-reference-color-v3">
 #studio-workspace .studio-reference-badge .ng-next-word{
   color:#ffffff!important;
@@ -3159,11 +3177,6 @@ html body #studio-workspace .studio-reference-header .studio-reference-titleline
   -webkit-text-fill-color:#39e879!important;
 }
 </style>
-<script id="nextgen-wordmark-reference-color-script-v3">
-(()=>{const badge=document.querySelector('#studio-workspace .studio-reference-badge');if(badge){badge.innerHTML='<span class="ng-next-word">Next</span><span class="ng-gen-word">Gen</span>&nbsp;<span class="ng-studio-word">Studio</span>';}})();
-</script>
-
-
 <style id="nextgen-studio-wordmark-text-size-v4">
 /* Increase only the NextGen AI Studio wordmark text size; preserve its colors and layout. */
 #studio-workspace .studio-reference-badge{
