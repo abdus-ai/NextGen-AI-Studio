@@ -480,9 +480,12 @@ html body .brand-title{
  white-space:nowrap!important;overflow:visible!important;letter-spacing:0!important;
 }
 html body .brand-title .brand-title-name{
- display:inline-block!important;flex:none!important;margin:0!important;padding:0!important;
+ display:inline-flex!important;align-items:center!important;flex:none!important;margin:0!important;padding:0!important;
  font-size:clamp(18px,4.6vw,24px)!important;line-height:1.05!important;font-weight:800!important;
- letter-spacing:-.45px!important;white-space:nowrap!important;
+ letter-spacing:-.45px!important;white-space:nowrap!important;color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;
+}
+html body .brand-title .brand-title-name .brand-next{color:#ffffff!important;-webkit-text-fill-color:#ffffff!important;background:none!important}
+html body .brand-title .brand-title-name .brand-gen{
  background:linear-gradient(110deg,#00f5ff 0%,#00c8ff 18%,#087bff 38%,#263cff 55%,#7428f5 74%,#e51bdc 91%,#ff43cf 100%)!important;
  -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;
 }
@@ -500,7 +503,7 @@ html body .brand-title .brand-title-studio{
 <div class="app">
 <header>
   <button type="button" class="ng-home-hamburger" id="ng-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="ng-menu-drawer" style="appearance:none!important;-webkit-appearance:none!important;display:flex!important;flex:0 0 30px!important;width:30px!important;min-width:30px!important;max-width:30px!important;height:30px!important;min-height:30px!important;max-height:30px!important;aspect-ratio:1/1!important;box-sizing:border-box!important;overflow:hidden!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:5px!important;padding:0 0 0 7px!important;margin:0 20px 0 0!important;border:0!important;border-radius:50%!important;background:transparent!important;background-color:transparent!important;box-shadow:none!important;color:#fff!important;cursor:pointer!important"><span style="display:block!important;flex:0 0 20px!important;width:20px!important;min-width:20px!important;height:3px!important;min-height:3px!important;max-height:3px!important;border-radius:999px!important;background:#fff!important;box-shadow:0 0 3px rgba(56,189,248,.45)!important"></span><span style="display:block!important;flex:0 0 14px!important;width:14px!important;min-width:14px!important;height:3px!important;min-height:3px!important;max-height:3px!important;border-radius:999px!important;background:#fff!important;box-shadow:0 0 3px rgba(56,189,248,.45)!important"></span></button>
-  <div class="brand-title" role="heading" aria-level="1" aria-label="NextGen AI Studio"><span class="brand-title-name">NextGen AI</span><span class="brand-title-studio">Studio</span></div>
+  <div class="brand-title" role="heading" aria-level="1" aria-label="NextGen AI Studio"><span class="brand-title-name"><span class="brand-next">Next</span><span class="brand-gen">Gen AI</span></span><span class="brand-title-studio">Studio</span></div>
   <div class="hr">
     <div class="ci sr"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg></div>
     <div class="ci pf"><div><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg></div></div>
