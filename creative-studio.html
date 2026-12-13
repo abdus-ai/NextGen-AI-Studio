@@ -1301,6 +1301,74 @@ render();
  }
 })();
 </script>
+<!-- Project card navigation reliability fix -->
+<script id="ng-create-project-card-navigation-fix-v1">
+(function(){
+ const home=document.getElementById('studio-home');
+ const workspace=document.getElementById('studio-workspace');
+ const views=['discover','imagine','gallery','history','tools','plans','status'];
+ const titles={
+  discover:['Video Generate','Describe your video and prepare the generation settings.'],
+  imagine:['Image Generate','Create and edit images with a dedicated workspace.'],
+  gallery:['Projects','Your saved creations and project history.'],
+  history:['Generation History','Review prompt setups prepared in this browser.'],
+  tools:['More Features','Explore additional creative tools.'],
+  plans:['Plans & Credits','Review plans and credits.'],
+  status:['System Status','See which creative services are ready and which integrations remain pending.']
+ };
+ const featureMap={
+  'Image Generate':'Image Generate','AI Video Editor':'Video Generate',
+  'Image to Video':'Image to Video','Text to Video':'Text to Video',
+  'Video Extender':'Video Editing','Text to Music':'Audio / Music Generate',
+  'Music to Video':'Video Generate','Text 2 Dance':'AI Dance Video',
+  'Upscale 4K / 8K':'Video Editing','More Features':'More Features'
+ };
+ function openCard(card){
+  const label=(card.querySelector('.reference-card-title')?.textContent||card.innerText||'').trim().replace(/\s+/g,' ');
+  const view=card.dataset.studioView||'discover';
+  if(home)home.classList.add('hidden');
+  if(workspace)workspace.classList.remove('hidden');
+  views.forEach(v=>{const section=document.getElementById('view-'+v);if(section)section.classList.toggle('hidden',v!==view);});
+  document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===view));
+  const title=document.getElementById('view-title'),subtitle=document.getElementById('view-subtitle');
+  if(title)title.textContent=titles[view]?.[0]||'Create with NextGen AI';
+  if(subtitle)subtitle.textContent=titles[view]?.[1]||'';
+  const feature=featureMap[label];
+  if(feature){
+   document.querySelectorAll('.ng-feature-routing').forEach(panel=>{
+    const name=panel.querySelector('[data-ng-feature-title]');
+    const context=panel.querySelector('[data-ng-feature-context]');
+    const select=panel.querySelector('.ng-manual-tool');
+    if(name)name.textContent=feature;
+    if(context)context.textContent='Feature selected: '+feature+'. Provider and model details are managed privately by NextGen AI.';
+    if(select){
+     const choices={
+      'Image Generate':['Text to Image','Image Editing','Image Enhancement','Background Removal','Image Upscaling'],
+      'Video Generate':['Text to Video','Cinematic Video','Short Video / Reels','Long-form Video','AI Dance Video'],
+      'Image to Video':['Image Animation','Character Motion','Camera Motion','Cinematic Image to Video'],
+      'Text to Video':['Prompt to Video','Story to Video','Scene-by-Scene Video','Cinematic Text to Video'],
+      'Video Editing':['Extend Video','Restyle Video','Upscale Video','Join Clips'],
+      'Audio / Music Generate':['Text to Music','Song Generation','Instrumental Music','Voice Generation','Sound Effects'],
+      'AI Dance Video':['Text to Dance','Dance Motion','Character Animation'],
+      'More Features':['Video Editing','Video Extension','Video Upscaling','Clip Joining','Subtitle & Caption Tools']
+     }[feature]||[];
+     select.replaceChildren(...choices.map(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;return o;}));
+    }
+   });
+   if(view==='discover'&&label==='AI Video Editor')document.querySelector('[data-mode=video]')?.click();
+   if(view==='imagine')document.querySelector('[data-mode=image]')?.click();
+  }
+  requestAnimationFrame(()=>workspace?.scrollIntoView({behavior:'smooth',block:'start'}));
+ }
+ document.querySelectorAll('#studio-home .reference-studio-card[data-studio-view]').forEach(card=>{
+  card.addEventListener('click',function(e){e.preventDefault();openCard(card);},true);
+  card.setAttribute('role','button');
+  card.setAttribute('tabindex','0');
+  card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openCard(card);}});
+ });
+})();
+</script>
+
 <!-- Project cards use the unified Home Try it route handler above. -->
 
 
