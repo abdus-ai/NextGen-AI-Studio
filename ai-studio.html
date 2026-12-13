@@ -1078,14 +1078,15 @@ html,body{margin:0!important}
  });
  player?.addEventListener('error',()=>{if(meta)meta.innerHTML='<span>Could not read this video file</span><strong>Preview unavailable</strong>';});
  const generate=document.getElementById('generate-btn');
- generate?.addEventListener('click',()=>{
-  const result=document.getElementById('ng-video-result');
-  if(result)result.classList.remove('hidden');
-  const fileInput=document.getElementById('ng-video-result-file');
+ generate?.addEventListener('click',(event)=>{
   const customShape=aspect?.value==='custom';
   if(customShape&&(!(Number(width?.value)>0)||!(Number(height?.value)>0))){
-   note.textContent='Please enter valid custom width and height before preparing generation.';
+   if(note)note.textContent='Please enter valid custom width and height before preparing generation.';
+   event.stopImmediatePropagation();
+   return;
   }
+  const result=document.getElementById('ng-video-result');
+  if(result)result.classList.remove('hidden');
  });
 })();
 </script>
