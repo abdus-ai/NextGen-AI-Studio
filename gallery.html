@@ -1302,5 +1302,75 @@ html body .ng-final-shared-header .ng-projects-heading-in-header .ng-project-cou
 }
 </style>
 
+
+<script id="ng-project-card-open-preview-v1">
+(function(){
+ const host=document.getElementById('ng-projects-list');
+ if(!host)return;
+ let overlay=null;
+ function closePreview(){
+  if(!overlay)return;
+  const media=overlay.querySelector('video');
+  if(media){media.pause();media.removeAttribute('src');media.load();}
+  overlay.remove();overlay=null;
+ }
+ function openPreview(item,url){
+  if(item.demo){alert('This is a design preview sample. The original media file is not saved, so it cannot be opened.');return;}
+  closePreview();
+  overlay=document.createElement('div');
+  overlay.className='ng-project-preview-overlay';
+  overlay.setAttribute('role','dialog');
+  overlay.setAttribute('aria-modal','true');
+  overlay.setAttribute('aria-label','Project preview');
+  const panel=document.createElement('div');panel.className='ng-project-preview-panel';
+  const top=document.createElement('div');top.className='ng-project-preview-top';
+  const heading=document.createElement('strong');heading.textContent=item.title||item.name||'Project preview';
+  const close=document.createElement('button');close.type='button';close.className='ng-project-preview-close';close.textContent='×';close.setAttribute('aria-label','Close preview');
+  top.append(heading,close);
+  const media=item.blob&&item.blob.type&&item.blob.type.startsWith('image/')?document.createElement('img'):document.createElement('video');
+  media.className='ng-project-preview-media';media.src=url;media.controls=true;
+  if(media.tagName==='VIDEO'){media.playsInline=true;media.autoplay=false;}
+  else media.alt=item.title||item.name||'Saved project';
+  panel.append(top,media);overlay.append(panel);document.body.append(overlay);
+  close.addEventListener('click',closePreview);
+  overlay.addEventListener('click',e=>{if(e.target===overlay)closePreview();});
+  document.addEventListener('keydown',onKey);
+  function onKey(e){if(e.key==='Escape'){closePreview();document.removeEventListener('keydown',onKey);}}
+  close.focus();
+ }
+ host.addEventListener('click',function(e){
+  if(e.target.closest('.ng-project-menu,.ng-project-actions'))return;
+  const row=e.target.closest('.ng-project-row');if(!row)return;
+  const index=[...host.querySelectorAll('.ng-project-row')].indexOf(row);
+  if(index<0)return;
+  const dbName='nextgen-ai-gallery-v1';
+  const req=indexedDB.open(dbName,1);
+  req.onsuccess=function(){
+   const db=req.result,tx=db.transaction('media','readonly'),get=tx.objectStore('media').getAll();
+   get.onsuccess=function(){
+    const rows=get.result||[];rows.sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+    const samples=5;
+    const item=index<samples?{demo:true}:rows[index-samples];
+    if(item){
+     const url=item.demo?'':URL.createObjectURL(item.blob);
+     openPreview(item,url);
+    }
+    db.close();
+   };
+   get.onerror=function(){db.close();};
+  };
+ });
+})();
+</script>
+<style id="ng-project-card-preview-style-v1">
+.ng-project-row{cursor:pointer}
+.ng-project-row:focus-within{outline:2px solid #20dfff;outline-offset:3px}
+.ng-project-preview-overlay{position:fixed;inset:0;z-index:100000;background:rgba(1,7,22,.88);display:flex;align-items:center;justify-content:center;padding:18px}
+.ng-project-preview-panel{width:min(920px,100%);max-height:92dvh;overflow:auto;border:1px solid rgba(49,176,255,.55);border-radius:18px;background:linear-gradient(145deg,#0b1d38,#071329);padding:12px;box-shadow:0 18px 60px #0009}
+.ng-project-preview-top{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#f3f8ff;margin-bottom:10px}
+.ng-project-preview-close{width:36px;height:36px;border:1px solid #315b88;border-radius:10px;background:#102747;color:#fff;font-size:25px;line-height:1;cursor:pointer}
+.ng-project-preview-media{display:block;width:100%;max-height:78dvh;object-fit:contain;border-radius:10px;background:#020817}
+</style>
+
 </body>
 </html>
