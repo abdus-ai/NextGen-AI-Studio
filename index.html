@@ -472,13 +472,37 @@ body:has(.comp:not(.expanded)) .ng-fab-stack{bottom:calc(79px + env(safe-area-in
 </style>
 
 
-<style id="home-header-nextgen-studio-wordmark-original-rules-v4">
-/* Original Create New Project wordmark declarations; scoped only to the Home header wordmark. */
-header .ng-final-wordmark{display:inline-flex;align-items:center;gap:0;min-height:38px;transform:translate(-5px,2px)}
-header .ng-next-word{font-size:28px;line-height:1.15;font-weight:800;color:#fff;display:inline-block}
-header .ng-gen-word{font-size:28px;line-height:1.15;font-weight:800;display:inline-block;background:linear-gradient(100deg,#00eaff,#278cff 48%,#a53cff 78%,#ed36c7);-webkit-background-clip:text;background-clip:text;color:transparent}
-header .ng-studio-word{display:inline-block;margin-left:-7px;position:relative;top:.5px;padding:0 5px;border:1px solid rgba(255,255,255,.88);border-radius:6px;background:linear-gradient(180deg,#fff 0%,#edf3ff 100%);box-shadow:0 2px 7px rgba(0,0,0,.22);font-size:14px;line-height:1.15;font-weight:800;color:#241080}
-header .ng-studio-o{font-size:14px;color:#ed174c}
+<style id="home-header-nextgen-studio-exact-match-v5">
+/* Enforce the exact source wordmark dimensions and styling on Home; no scaling. */
+html body .app > header > .ng-final-wordmark{
+ display:inline-flex!important;align-items:center!important;gap:0!important;min-height:38px!important;
+ transform:translate(-5px,2px)!important;white-space:nowrap!important;flex:0 0 auto!important;
+ font-size:initial!important;line-height:normal!important;letter-spacing:normal!important;
+}
+html body .app > header > .ng-final-wordmark > .ng-next-word{
+ display:inline-block!important;font-family:Inter,"Segoe UI",Roboto,system-ui,sans-serif!important;
+ font-size:28px!important;line-height:1.15!important;font-weight:800!important;color:#fff!important;
+ -webkit-text-fill-color:#fff!important;background:none!important;letter-spacing:normal!important;
+}
+html body .app > header > .ng-final-wordmark > .ng-gen-word{
+ display:inline-block!important;font-family:Inter,"Segoe UI",Roboto,system-ui,sans-serif!important;
+ font-size:28px!important;line-height:1.15!important;font-weight:800!important;
+ background:linear-gradient(100deg,#00eaff,#278cff 48%,#a53cff 78%,#ed36c7)!important;
+ -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+ -webkit-text-fill-color:transparent!important;letter-spacing:normal!important;
+}
+html body .app > header > .ng-final-wordmark > .ng-studio-word{
+ display:inline-block!important;margin-left:-7px!important;position:relative!important;top:.5px!important;
+ padding:0 5px!important;border:1px solid rgba(255,255,255,.88)!important;border-radius:6px!important;
+ background:linear-gradient(180deg,#fff 0%,#edf3ff 100%)!important;
+ box-shadow:0 2px 7px rgba(0,0,0,.22)!important;
+ font-family:Inter,"Segoe UI",Roboto,system-ui,sans-serif!important;font-size:14px!important;
+ line-height:1.15!important;font-weight:800!important;color:#241080!important;
+ -webkit-text-fill-color:#241080!important;letter-spacing:normal!important;
+}
+html body .app > header > .ng-final-wordmark .ng-studio-o{
+ font-size:14px!important;line-height:1.15!important;color:#ed174c!important;-webkit-text-fill-color:#ed174c!important;
+}
 </style>
 
 </head>
