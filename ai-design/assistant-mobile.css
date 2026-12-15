@@ -256,3 +256,45 @@ header.top.assistant-chat-header .assistant-icon-btn svg{
  header.top.assistant-chat-header .assistant-icon-btn{width:62px!important;height:62px!important;min-width:62px!important;min-height:62px!important;flex-basis:62px!important}
  header.top.assistant-chat-header .assistant-icon-btn svg{width:30px!important;height:30px!important}
 }
+
+
+/* assistant-header-reference-scale-v7: restore compact reference scale, transparent fills */
+header.top.assistant-chat-header{
+  height:64px!important;min-height:64px!important;
+  padding:0 16px!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  background:transparent!important;
+  border-bottom:1px solid rgba(104,166,196,.12)!important;
+}
+header.top.assistant-chat-header .assistant-menu-btn{
+  width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
+  flex:0 0 42px!important;gap:6px!important;padding:0!important;
+  border:0!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important;
+}
+header.top.assistant-chat-header .assistant-menu-btn span{
+  width:19px!important;height:2.5px!important;min-height:2.5px!important;
+  border:0!important;border-radius:4px!important;background:#f4f8ff!important;
+}
+header.top.assistant-chat-header .assistant-menu-btn span+span{width:19px!important}
+header.top.assistant-chat-header .assistant-header-actions{
+  width:90px!important;height:50px!important;min-height:50px!important;flex:0 0 90px!important;
+  display:flex!important;align-items:center!important;justify-content:space-around!important;gap:0!important;
+  padding:0!important;margin:0!important;border:0!important;border-radius:28px!important;
+  background:transparent!important;box-shadow:none!important;
+}
+header.top.assistant-chat-header .assistant-icon-btn{
+  width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;
+  flex:0 0 42px!important;display:grid!important;place-items:center!important;
+  padding:0!important;margin:0!important;border:0!important;border-radius:50%!important;
+  background:transparent!important;box-shadow:none!important;color:#f4f8ff!important;
+}
+header.top.assistant-chat-header .assistant-icon-btn svg{
+  width:21px!important;height:21px!important;fill:none!important;
+  stroke:#f4f8ff!important;stroke-width:2.2!important;
+}
+@media(max-width:380px){
+ header.top.assistant-chat-header{height:64px!important;min-height:64px!important;padding:0 14px!important}
+ header.top.assistant-chat-header .assistant-menu-btn{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;flex-basis:40px!important}
+ header.top.assistant-chat-header .assistant-header-actions{width:84px!important;flex-basis:84px!important}
+ header.top.assistant-chat-header .assistant-icon-btn{width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;flex-basis:40px!important}
+}
