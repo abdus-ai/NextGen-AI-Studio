@@ -5,3 +5,21 @@
 .main{padding:10px 15px calc(220px + env(safe-area-inset-bottom,0px))!important}
 .welcome{padding:10px 8px 14px!important}
 .recent{margin-top:18px!important}
+
+
+/* Home page header copied into the Assistant mobile page */
+.top.home-header{height:64px!important;min-height:64px!important;display:flex!important;align-items:center!important;gap:0!important;padding:0 10px 0 16px!important;border-bottom:1px solid rgba(104,166,196,.16)!important;background:#071629ed!important;position:sticky!important;top:0!important;z-index:3!important}
+.top.home-header .ng-home-hamburger{appearance:none!important;-webkit-appearance:none!important;display:flex!important;flex:0 0 30px!important;width:30px!important;min-width:30px!important;max-width:30px!important;height:30px!important;min-height:30px!important;max-height:30px!important;box-sizing:border-box!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:5px!important;padding:0 0 0 7px!important;margin:0 20px 0 0!important;border:0!important;border-radius:50%!important;background:transparent!important;box-shadow:none!important}
+.top.home-header .ng-home-hamburger span{display:block!important;flex:0 0 auto!important;width:20px!important;height:3px!important;border-radius:999px!important;background:#fff!important;box-shadow:0 0 3px rgba(56,189,248,.45)!important}
+.top.home-header .ng-home-hamburger span+span{width:14px!important}
+.top.home-header .ng-home-header-wordmark{display:inline-flex!important;align-items:center!important;gap:0!important;min-height:38px!important;flex:0 0 auto!important;white-space:nowrap!important;transform:translateX(-10px) scale(.75)!important;transform-origin:left center!important;font-family:Inter,system-ui,Arial,sans-serif!important}
+.top.home-header .ng-next-word,.top.home-header .ng-gen-word{font-size:28px!important;line-height:1.15!important;font-weight:800!important;display:inline-block!important}
+.top.home-header .ng-next-word{color:#fff!important}
+.top.home-header .ng-gen-word{background:linear-gradient(100deg,#00eaff,#278cff 48%,#a53cff 78%,#ed36c7)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
+.top.home-header .ng-studio-word{display:inline-block!important;margin-left:5px!important;position:relative!important;top:.5px!important;padding:0 5px!important;border:1px solid rgba(255,255,255,.88)!important;border-radius:6px!important;background:linear-gradient(180deg,#fff 0%,#edf3ff 100%)!important;box-shadow:0 2px 7px rgba(0,0,0,.22)!important;font-size:14px!important;line-height:1.15!important;font-weight:800!important;color:#241080!important}
+.top.home-header .ng-studio-o{font-size:14px!important;color:#ed174c!important}
+.top.home-header .hr{margin-left:auto!important;display:flex!important;gap:12px!important}
+.top.home-header .ci{width:31px!important;height:31px!important;border-radius:50%!important;display:grid!important;place-items:center!important}
+.top.home-header .sr{border:1px solid #3a4a6a!important;background:#0b1531!important}
+.top.home-header .pf{padding:2px!important;background:linear-gradient(135deg,#22e5ff,#c026ff)!important}
+.top.home-header .pf div{width:100%!important;height:100%!important;border-radius:50%!important;background:#0b1531!important;display:grid!important;place-items:center!important}
