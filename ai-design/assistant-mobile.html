@@ -8,6 +8,12 @@
 <div class="ci pf" aria-label="Profile"><div><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg></div></div>
 </div>
 </header>
+<nav class="assistant-quick-actions" aria-label="Assistant actions" id="ng-assistant-quick-actions-v1">
+<button type="button" data-assistant-action="new">＋ New Chat</button>
+<button type="button" data-assistant-action="temporary" aria-pressed="false">◷ Temporary Chat</button>
+<a href="image-studio.html">▧ Create Image</a>
+<button type="button" data-assistant-action="write">✎ Write / Edit</button>
+</nav>
 <main class="main"><div class="welcome"><div class="spark">✧</div><div class="eyebrow">YOUR AI WORKSPACE</div><h1>How can I help<br>you today?</h1><p>Ask, create, research or explore ideas with NextGen AI.</p></div>
 <section class="suggestions"><button class="suggestion"><span>✎</span><b>Write something</b><small>Draft, rewrite and improve text</small></button><button class="suggestion"><span>⌕</span><b>Research a topic</b><small>Explore ideas and summarize</small></button><button class="suggestion"><span>⇄</span><b>Translate languages</b><small>Work across languages</small></button><button class="suggestion"><span>▤</span><b>Analyze content</b><small>Understand text and documents</small></button></section>
 <section class="recent"><div class="section-title">Recent conversations <a href="#">View all</a></div><a class="recent-item" href="#"><span class="chat-icon">✧</span><span><b>Build a content strategy</b><small>Today · Conversation draft</small></span><span class="chevron">›</span></a><a class="recent-item" href="#"><span class="chat-icon">✧</span><span><b>Assamese to English translation</b><small>Yesterday · Conversation draft</small></span><span class="chevron">›</span></a></section>
@@ -18,4 +24,18 @@
 </script>
 <script>
 (()=>{const vv=window.visualViewport;const update=()=>{let inset=0;if(vv)inset=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);document.documentElement.style.setProperty('--keyboard-inset',inset+'px')};if(vv){vv.addEventListener('resize',update);vv.addEventListener('scroll',update)}window.addEventListener('resize',update);document.addEventListener('focusin',e=>{if(e.target.matches('.composer textarea'))setTimeout(update,80)});document.addEventListener('focusout',()=>setTimeout(update,120));update()})();
+</script>
+<style>
+.assistant-quick-actions{display:flex;gap:7px;overflow-x:auto;padding:9px 12px;background:#08172e;border-bottom:1px solid rgba(104,166,196,.16);scrollbar-width:none}
+.assistant-quick-actions::-webkit-scrollbar{display:none}
+.assistant-quick-actions button,.assistant-quick-actions a{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;min-height:32px;padding:0 11px;border:1px solid #285571;border-radius:18px;background:#102944;color:#eaf7ff;text-decoration:none;font:600 10px Inter,system-ui,sans-serif}
+.assistant-quick-actions [aria-pressed="true"]{border-color:#22c9ed;background:#123b55;color:#7cecff;box-shadow:0 0 0 1px #22c9ed33}
+</style>
+<script>
+(()=>{const root=document.getElementById('ng-assistant-quick-actions-v1');const box=document.querySelector('.composer textarea');if(!root||!box)return;
+root.addEventListener('click',e=>{const b=e.target.closest('[data-assistant-action]');if(!b)return;const action=b.dataset.assistantAction;
+if(action==='new'){box.value='';box.placeholder='Message NextGen AI…';root.querySelector('[data-assistant-action="temporary"]').setAttribute('aria-pressed','false');document.body.classList.remove('temporary-chat-active');box.focus();}
+if(action==='temporary'){const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',String(on));document.body.classList.toggle('temporary-chat-active',on);box.placeholder=on?'Temporary chat — messages are not saved in this prototype':'Message NextGen AI…';box.focus();}
+if(action==='write'){box.placeholder='What would you like to write or edit?';box.focus();}
+});})();
 </script></div></body></html>
