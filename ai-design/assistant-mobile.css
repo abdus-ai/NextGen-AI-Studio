@@ -149,3 +149,20 @@ header.top.assistant-chat-header .assistant-icon-btn{
 header.top.assistant-chat-header .assistant-icon-btn svg{
   stroke:#f4f8ff!important;
 }
+
+
+/* assistant-header-circles-compact-v1: reduce oversized circular header controls */
+header.top.assistant-chat-header{height:64px!important;min-height:64px!important;padding:0 14px!important}
+header.top.assistant-chat-header .assistant-menu-btn{
+ width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;flex-basis:38px!important;
+}
+header.top.assistant-chat-header .assistant-menu-btn span{width:18px!important;height:2px!important;min-height:2px!important}
+header.top.assistant-chat-header .assistant-menu-btn span+span{width:13px!important}
+header.top.assistant-chat-header .assistant-icon-btn{
+ width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;flex-basis:36px!important;
+}
+header.top.assistant-chat-header .assistant-icon-btn svg{width:19px!important;height:19px!important}
+@media(max-width:380px){
+ header.top.assistant-chat-header .assistant-menu-btn{width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;flex-basis:36px!important}
+ header.top.assistant-chat-header .assistant-icon-btn{width:34px!important;height:34px!important;min-width:34px!important;min-height:34px!important;flex-basis:34px!important}
+}
