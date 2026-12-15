@@ -196,3 +196,13 @@ header.top.assistant-chat-header .assistant-icon-btn{
 header.top.assistant-chat-header .assistant-icon-btn svg{
   width:16px!important;height:16px!important;stroke:#f4f8ff!important;
 }
+
+
+/* assistant-header-no-border-v5: controls are clean, borderless navy icons */
+header.top.assistant-chat-header .assistant-menu-btn,
+header.top.assistant-chat-header .assistant-icon-btn{
+  border:0!important;
+  outline:0!important;
+  box-shadow:none!important;
+  background:transparent!important;
+}
