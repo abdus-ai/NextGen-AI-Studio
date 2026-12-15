@@ -121,3 +121,31 @@ header.top.assistant-chat-header .assistant-icon-btn svg{
  header.top.assistant-chat-header .assistant-menu-btn{width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;flex-basis:44px!important}
  header.top.assistant-chat-header .assistant-icon-btn{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important;flex-basis:42px!important}
 }
+
+
+/* assistant-preserve-nextgen-dark-theme-v1: keep the NextGen dark navy theme; ChatGPT reference is for layout only */
+header.top.assistant-chat-header,
+header.top.assistant-chat-header .assistant-header-actions{
+  background:#071629ed!important;
+}
+header.top.assistant-chat-header .assistant-header-actions{
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+}
+header.top.assistant-chat-header .assistant-menu-btn{
+  background:#102944!important;
+  border:1px solid #285571!important;
+}
+header.top.assistant-chat-header .assistant-menu-btn span{
+  background:#f4f8ff!important;
+}
+header.top.assistant-chat-header .assistant-icon-btn{
+  background:#102944!important;
+  border:1px solid #285571!important;
+  color:#f4f8ff!important;
+}
+header.top.assistant-chat-header .assistant-icon-btn svg{
+  stroke:#f4f8ff!important;
+}
