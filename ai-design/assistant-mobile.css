@@ -23,3 +23,22 @@
 .top.home-header .sr{border:1px solid #3a4a6a!important;background:#0b1531!important}
 .top.home-header .pf{padding:2px!important;background:linear-gradient(135deg,#22e5ff,#c026ff)!important}
 .top.home-header .pf div{width:100%!important;height:100%!important;border-radius:50%!important;background:#0b1531!important;display:grid!important;place-items:center!important}
+
+
+/* assistant-home-header-render-fix-v2: force the copied Home header to stay on one row */
+.top.home-header{
+  width:100%!important;box-sizing:border-box!important;display:flex!important;flex-flow:row nowrap!important;
+  justify-content:flex-start!important;align-items:center!important;overflow:visible!important;
+}
+.top.home-header>.ng-home-hamburger{display:flex!important;flex:0 0 30px!important;position:relative!important;z-index:1!important}
+.top.home-header>.ng-home-hamburger span{display:block!important;position:static!important;opacity:1!important;visibility:visible!important;transform:none!important;background:#fff!important}
+.top.home-header>.ng-home-header-wordmark{display:inline-flex!important;flex:0 0 auto!important;width:auto!important;max-width:none!important;align-self:center!important;white-space:nowrap!important;overflow:visible!important}
+.top.home-header>.hr{display:flex!important;flex:0 0 auto!important;flex-flow:row nowrap!important;align-items:center!important;justify-content:flex-end!important;width:auto!important;height:34px!important;margin-left:auto!important;gap:12px!important;position:static!important}
+.top.home-header .ci{display:grid!important;position:static!important;flex:0 0 31px!important;width:31px!important;height:31px!important;min-width:31px!important;max-width:31px!important}
+.top.home-header .pf>div{display:grid!important}
+@media(max-width:380px){
+ .top.home-header{padding-left:12px!important;padding-right:10px!important}
+ .top.home-header .ng-home-header-wordmark{transform:translateX(-7px) scale(.68)!important}
+ .top.home-header>.ng-home-hamburger{margin-right:14px!important}
+ .top.home-header>.hr{gap:8px!important}
+}
