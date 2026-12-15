@@ -1,4 +1,4 @@
-# NextGen AI
+# NextGen AI Studio 
 
 NextGen AI source repository.
 
