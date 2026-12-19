@@ -1,13 +1,24 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07152b"><title>NextGen AI Assistant — Mobile</title><link rel="stylesheet" href="assistant-mobile.css?v=assistant-home-header-v2"></head>
-<body><div class="app"><header class="top home-header">
-<button type="button" class="ng-home-hamburger" aria-label="Open navigation menu"><span></span><span></span></button>
-<div class="ng-home-header-wordmark" aria-label="NextGen AI Studio"><span class="ng-next-word">Next</span><span class="ng-gen-word">Gen</span><span class="ng-studio-word">Studi<span class="ng-studio-o">o</span></span></div>
-<div class="hr">
-<div class="ci sr" aria-label="Search"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="M16 16l5 5"/></svg></div>
-<div class="ci pf" aria-label="Profile"><div><svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="8" r="4.5"/><path d="M3 22c0-5 4-8 9-8s9 3 9 8z"/></svg></div></div>
+<body><div class="app"><header class="top assistant-chat-header">
+<button type="button" class="assistant-menu-btn" id="assistantSidebarToggle" aria-label="Open chat history"><span></span><span></span></button>
+<div class="assistant-header-actions">
+<button type="button" class="assistant-icon-btn" id="assistantNewChat" aria-label="New chat" title="New chat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button>
+<button type="button" class="assistant-icon-btn" id="assistantMenuToggle" aria-label="More options" aria-expanded="false" title="More options"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.7" fill="currentColor" stroke="none"/></svg></button>
+</div>
+<div class="assistant-menu-popover" id="assistantMenuPopover" hidden>
+<a href="image-studio.html"><span>▧</span><span><b>Create an image or sticker</b><small>Open Image Studio</small></span></a>
+<button type="button" id="assistantWriteAction"><span>✎</span><span><b>Write or edit</b><small>Start a writing prompt</small></span></button>
+<button type="button" id="assistantTemporaryAction" aria-pressed="false"><span>◷</span><span><b>Temporary chat</b><small>This chat won't appear in history</small></span><span class="assistant-menu-check">✓</span></button>
 </div>
 </header>
+<div class="assistant-temp-banner" id="assistantTempBanner" hidden><b>Temporary chat</b><span>This chat won’t appear in history.</span></div>
+<aside class="assistant-history-drawer" id="assistantHistoryDrawer" hidden>
+<div class="assistant-drawer-head"><b>Chats</b><button type="button" id="assistantDrawerClose" aria-label="Close chat history">×</button></div>
+<button type="button" class="assistant-drawer-new" id="assistantDrawerNew">＋ New chat</button>
+<div class="assistant-drawer-label">Recent</div>
+<p>No saved conversations yet.</p>
+</aside>
 <main class="main"><div class="welcome"><div class="spark">✧</div><div class="eyebrow">YOUR AI WORKSPACE</div><h1>How can I help<br>you today?</h1><p>Ask, create, research or explore ideas with NextGen AI.</p></div>
 <section class="suggestions"><button class="suggestion"><span>✎</span><b>Write something</b><small>Draft, rewrite and improve text</small></button><button class="suggestion"><span>⌕</span><b>Research a topic</b><small>Explore ideas and summarize</small></button><button class="suggestion"><span>⇄</span><b>Translate languages</b><small>Work across languages</small></button><button class="suggestion"><span>▤</span><b>Analyze content</b><small>Understand text and documents</small></button></section>
 <section class="recent"><div class="section-title">Recent conversations <a href="#">View all</a></div><a class="recent-item" href="#"><span class="chat-icon">✧</span><span><b>Build a content strategy</b><small>Today · Conversation draft</small></span><span class="chevron">›</span></a><a class="recent-item" href="#"><span class="chat-icon">✧</span><span><b>Assamese to English translation</b><small>Yesterday · Conversation draft</small></span><span class="chevron">›</span></a></section>
@@ -18,4 +29,44 @@
 </script>
 <script>
 (()=>{const vv=window.visualViewport;const update=()=>{let inset=0;if(vv)inset=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);document.documentElement.style.setProperty('--keyboard-inset',inset+'px')};if(vv){vv.addEventListener('resize',update);vv.addEventListener('scroll',update)}window.addEventListener('resize',update);document.addEventListener('focusin',e=>{if(e.target.matches('.composer textarea'))setTimeout(update,80)});document.addEventListener('focusout',()=>setTimeout(update,120));update()})();
+</script>
+<style>
+.assistant-chat-header{height:64px;min-height:64px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#071629ed;border-bottom:1px solid rgba(104,166,196,.16);position:sticky;top:0;z-index:20}
+.assistant-menu-btn{width:40px;height:40px;border:0;border-radius:50%;background:transparent;display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 7px}
+.assistant-menu-btn span{height:2.5px;width:22px;border-radius:3px;background:#f4f8ff}
+.assistant-menu-btn span+span{width:15px}
+.assistant-header-actions{display:flex;align-items:center;gap:8px}
+.assistant-icon-btn{width:40px;height:40px;border:1px solid rgba(143,171,202,.25);border-radius:50%;background:#10243d;color:#f4f8ff;display:grid;place-items:center}
+.assistant-icon-btn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.assistant-menu-popover{position:absolute;right:12px;top:56px;width:min(285px,calc(100vw - 24px));padding:7px;border:1px solid #31536f;border-radius:16px;background:#10243b;box-shadow:0 14px 38px #0008;z-index:30}
+.assistant-menu-popover[hidden],.assistant-temp-banner[hidden],.assistant-history-drawer[hidden]{display:none!important}
+.assistant-menu-popover>a,.assistant-menu-popover>button{width:100%;display:flex;align-items:center;gap:12px;padding:12px 10px;border:0;border-radius:10px;background:transparent;color:#eef7ff;text-align:left;text-decoration:none;font:inherit}
+.assistant-menu-popover>a:active,.assistant-menu-popover>button:active{background:#1a3854}
+.assistant-menu-popover>a>span:first-child,.assistant-menu-popover>button>span:first-child{width:24px;color:#6edcf4;font-size:19px;text-align:center}
+.assistant-menu-popover b{display:block;font-size:12px;font-weight:650}
+.assistant-menu-popover small{display:block;margin-top:2px;color:#9fb5cb;font-size:10px}
+.assistant-menu-check{display:none;margin-left:auto;color:#55d8f0}
+.assistant-menu-popover [aria-pressed="true"] .assistant-menu-check{display:block}
+.assistant-temp-banner{padding:13px 18px 10px;background:#0d2037;border-bottom:1px solid #24445e;text-align:center}
+.assistant-temp-banner b{display:block;font-size:14px}.assistant-temp-banner span{display:block;color:#a8bbd0;font-size:11px;margin-top:3px}
+.assistant-history-drawer{position:fixed;inset:0 auto 0 0;width:min(320px,86vw);z-index:50;padding:18px;background:#0b1c32;border-right:1px solid #31536f;box-shadow:12px 0 40px #0008}
+.assistant-drawer-head{display:flex;justify-content:space-between;align-items:center;font-size:16px;margin-bottom:18px}
+.assistant-drawer-head button{width:34px;height:34px;border:0;border-radius:50%;background:#18334e;color:#fff;font-size:22px}
+.assistant-drawer-new{width:100%;padding:12px;border:1px solid #2c7897;border-radius:12px;background:#12344d;color:#eafaff;text-align:left;font-weight:650}
+.assistant-drawer-label{margin:22px 0 8px;color:#8fa9c0;font-size:10px;text-transform:uppercase;letter-spacing:1px}
+.assistant-history-drawer p{color:#9fb5cb;font-size:12px}
+</style>
+<script>
+(()=>{const box=document.querySelector('.composer textarea');const pop=document.getElementById('assistantMenuPopover');const menuBtn=document.getElementById('assistantMenuToggle');const tempBtn=document.getElementById('assistantTemporaryAction');const banner=document.getElementById('assistantTempBanner');const drawer=document.getElementById('assistantHistoryDrawer');
+const setTemp=on=>{tempBtn.setAttribute('aria-pressed',String(on));banner.hidden=!on;document.body.classList.toggle('temporary-chat-active',on);box.placeholder=on?'Temporary chat — messages are not saved in this prototype':'Message NextGen AI…';};
+const newChat=()=>{box.value='';setTemp(false);pop.hidden=true;menuBtn.setAttribute('aria-expanded','false');box.placeholder='Message NextGen AI…';box.focus();};
+document.getElementById('assistantNewChat').addEventListener('click',newChat);
+document.getElementById('assistantDrawerNew').addEventListener('click',()=>{drawer.hidden=true;newChat()});
+document.getElementById('assistantWriteAction').addEventListener('click',()=>{pop.hidden=true;menuBtn.setAttribute('aria-expanded','false');box.placeholder='What would you like to write or edit?';box.focus()});
+tempBtn.addEventListener('click',()=>{setTemp(tempBtn.getAttribute('aria-pressed')!=='true');pop.hidden=true;menuBtn.setAttribute('aria-expanded','false')});
+menuBtn.addEventListener('click',()=>{pop.hidden=!pop.hidden;menuBtn.setAttribute('aria-expanded',String(!pop.hidden))});
+document.getElementById('assistantSidebarToggle').addEventListener('click',()=>{drawer.hidden=false});
+document.getElementById('assistantDrawerClose').addEventListener('click',()=>{drawer.hidden=true});
+document.addEventListener('click',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!menuBtn.contains(e.target)){pop.hidden=true;menuBtn.setAttribute('aria-expanded','false')}});
+})();
 </script></div></body></html>
