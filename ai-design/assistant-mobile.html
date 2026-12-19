@@ -18,4 +18,54 @@
 </script>
 <script>
 (()=>{const vv=window.visualViewport;const update=()=>{let inset=0;if(vv)inset=Math.max(0,window.innerHeight-vv.height-vv.offsetTop);document.documentElement.style.setProperty('--keyboard-inset',inset+'px')};if(vv){vv.addEventListener('resize',update);vv.addEventListener('scroll',update)}window.addEventListener('resize',update);document.addEventListener('focusin',e=>{if(e.target.matches('.composer textarea'))setTimeout(update,80)});document.addEventListener('focusout',()=>setTimeout(update,120));update()})();
-</script></div></body></html>
+</script>
+<style>
+/* Pull-to-refresh only; header and page layout remain unchanged */
+#ng-pull-refresh{position:fixed;top:8px;left:50%;z-index:9999;transform:translate(-50%,-48px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:8px;padding:7px 13px;border:1px solid rgba(34,201,237,.35);border-radius:999px;background:#102944;color:#f1f7ff;font:12px/1.2 system-ui,sans-serif;box-shadow:0 4px 16px #0004;transition:transform .16s ease,opacity .16s ease}
+#ng-pull-refresh.ng-visible{opacity:1;transform:translate(-50%,0)}
+#ng-pull-refresh .ng-pull-spinner{width:14px;height:14px;border:2px solid #6c879c;border-top-color:#22c9ed;border-radius:50%}
+#ng-pull-refresh.ng-refreshing .ng-pull-spinner{animation:ng-pull-spin .7s linear infinite}
+@keyframes ng-pull-spin{to{transform:rotate(360deg)}}
+</style>
+<div id="ng-pull-refresh" aria-live="polite"><span class="ng-pull-spinner"></span><span>Pull to refresh</span></div>
+<script>
+(()=> {
+  const indicator=document.getElementById('ng-pull-refresh');
+  if(!indicator) return;
+  let startY=0, distance=0, tracking=false, refreshing=false;
+  const threshold=78, maxPull=112;
+  const atTop=()=> (window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0)<=0;
+  const hide=()=>{indicator.classList.remove('ng-visible','ng-refreshing');indicator.querySelector('span:last-child').textContent='Pull to refresh';};
+  document.addEventListener('touchstart',e=>{
+    if(refreshing||!atTop()||e.touches.length!==1) return;
+    startY=e.touches[0].clientY;distance=0;tracking=true;
+  },{passive:true});
+  document.addEventListener('touchmove',e=>{
+    if(!tracking||refreshing||e.touches.length!==1) return;
+    const delta=e.touches[0].clientY-startY;
+    if(delta<=0){tracking=false;hide();return;}
+    if(!atTop()){tracking=false;hide();return;}
+    distance=Math.min(delta*.58,maxPull);
+    if(distance>4){
+      indicator.style.transform='translate(-50%,'+(Math.max(-5,distance-48))+'px)';
+      indicator.style.opacity=String(Math.min(1,distance/55));
+      indicator.classList.add('ng-visible');
+      indicator.querySelector('span:last-child').textContent=distance>=threshold?'Release to refresh':'Pull to refresh';
+      if(distance>12)e.preventDefault();
+    }
+  },{passive:false});
+  document.addEventListener('touchend',()=>{
+    if(!tracking)return;
+    tracking=false;
+    if(distance>=threshold&&atTop()){
+      refreshing=true;indicator.classList.add('ng-visible','ng-refreshing');
+      indicator.style.transform='translate(-50%,8px)';
+      indicator.querySelector('span:last-child').textContent='Refreshing…';
+      window.location.reload();
+    }else{hide();indicator.style.transform='translate(-50%,-48px)';indicator.style.opacity='0';}
+    distance=0;
+  },{passive:true});
+  document.addEventListener('touchcancel',()=>{tracking=false;distance=0;hide();indicator.style.transform='translate(-50%,-48px)';indicator.style.opacity='0';},{passive:true});
+})();
+</script>
+</div></body></html>
